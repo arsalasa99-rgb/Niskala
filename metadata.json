@@ -1,0 +1,8 @@
+{
+  "name": "Niskala",
+  "description": "A mobile-first, interactive platform for advocacy and education, featuring safe reporting channels and educational resources.",
+  "requestFramePermissions": [
+    "geolocation"
+  ],
+  "majorCapabilities": []
+}

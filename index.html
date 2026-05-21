@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Niskala</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: {
+                main: '#E94B8A',
+                dark: '#C93670',
+                light: '#FFD1E1',
+                DEFAULT: '#E94B8A',
+              },
+              accent: {
+                purple: '#7A5CFF',
+                blue: '#4A90E2',
+                teal: '#00E5FF',
+                amber: '#FFB300'
+              }
+            },
+            fontFamily: {
+              sans: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Text"', '"Helvetica Neue"', 'sans-serif'],
+              display: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Display"', '"Helvetica Neue"', 'sans-serif'],
+              rounded: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Rounded"', '"SF Pro Text"', '"Helvetica Neue"', 'sans-serif'],
+            },
+            animation: {
+              'fade-in': 'fadeIn 0.4s ease-out forwards',
+              'slide-up': 'slideUp 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) forwards',
+              'orb-float': 'orbFloat 20s ease-in-out infinite alternate',
+              'orb-float-reverse': 'orbFloatReverse 25s ease-in-out infinite alternate',
+            },
+            keyframes: {
+              fadeIn: {
+                '0%': { opacity: '0' },
+                '100%': { opacity: '1' },
+              },
+              slideUp: {
+                '0%': { transform: 'translateY(20px)', opacity: '0' },
+                '100%': { transform: 'translateY(0)', opacity: '1' },
+              },
+              orbFloat: {
+                '0%': { transform: 'translate(0, 0) scale(1)' },
+                '50%': { transform: 'translate(50px, -50px) scale(1.1)' },
+                '100%': { transform: 'translate(-30px, 30px) scale(0.95)' }
+              },
+              orbFloatReverse: {
+                '0%': { transform: 'translate(0, 0) scale(1)' },
+                '50%': { transform: 'translate(-60px, 40px) scale(1.2)' },
+                '100%': { transform: 'translate(40px, -20px) scale(0.9) rotate(5deg)' }
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      :root {
+        --color-glass-bg: rgba(255, 255, 255, 0.45);
+        --color-glass-thick-bg: rgba(255, 255, 255, 0.65);
+        --color-glass-border-top: rgba(255, 255, 255, 0.8);
+        --color-glass-border-left: rgba(255, 255, 255, 0.6);
+        --color-glass-border-fallback: rgba(255, 255, 255, 0.3);
+      }
+
+      html { scroll-behavior: smooth; }
+      
+      /* APPLE SYSTEM TYPOGRAPHY OVERRIDES */
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        font-feature-settings: "kern" 1;
+        letter-spacing: -0.01em;
+        background: #fdfdfd; 
+        color: #1a1c20;
+        overflow-x: hidden;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      h1, h2, h3 {
+        font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", sans-serif;
+        font-weight: 700;
+        letter-spacing: -0.03em;
+        line-height: 1.1;
+        color: #111827;
+      }
+
+      button, .badge, .tag, .pill {
+        font-family: -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "SF Pro Text", "Helvetica Neue", sans-serif;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+      }
+
+      p, span, label, input {
+        font-weight: 400;
+        letter-spacing: -0.005em;
+        line-height: 1.6;
+        color: #374151;
+      }
+
+      .caption, .footnote {
+        font-size: 12px;
+        font-weight: 400;
+        letter-spacing: 0.01em;
+        color: #6b7280;
+      }
+
+      /* LIQUID GLASS MORPHISM iOS 26 - LIGHT MODE */
+      .glass-panel {
+        background: var(--color-glass-bg);
+        backdrop-filter: blur(24px);
+        -webkit-backdrop-filter: blur(24px);
+        border: 1px solid var(--color-glass-border-fallback);
+        border-top: 1px solid var(--color-glass-border-top);
+        border-left: 1px solid var(--color-glass-border-left);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 4px 12px rgba(0, 0, 0, 0.03);
+        border-radius: 16px;
+      }
+
+      .glass-thick {
+        background: var(--color-glass-thick-bg);
+        backdrop-filter: blur(48px);
+        -webkit-backdrop-filter: blur(48px);
+        border: 1px solid var(--color-glass-border-fallback);
+        border-top: 1px solid rgba(255, 255, 255, 0.9);
+        border-left: 1px solid rgba(255, 255, 255, 0.7);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 8px 24px rgba(0, 0, 0, 0.04);
+        border-radius: 20px;
+      }
+
+      /* LIQUID BUTTONS */
+      button {
+        transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+        border-radius: 12px;
+      }
+      .btn-primary-glass {
+        background: rgba(233, 75, 138, 0.85); /* Vibrant Pink */
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid rgba(233, 75, 138, 0.9);
+        border-top: 1px solid rgba(255, 255, 255, 0.5);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 4px 12px rgba(233, 75, 138, 0.2);
+        color: #fff !important;
+      }
+      .btn-primary-glass:hover {
+        transform: scale(1.02) translateY(-1px);
+        background: rgba(233, 75, 138, 0.95);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 6px 16px rgba(233, 75, 138, 0.3);
+      }
+      .btn-primary-glass:active {
+        transform: scale(0.98);
+      }
+
+      .btn-secondary-glass {
+        background: rgba(255, 255, 255, 0.5);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid rgba(200, 205, 210, 0.6);
+        border-top: 1px solid rgba(255, 255, 255, 0.9);
+        color: #E94B8A !important;
+      }
+      .btn-secondary-glass:hover {
+        transform: scale(1.02) translateY(-1px);
+        background: rgba(255, 255, 255, 0.7);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+      }
+      .btn-secondary-glass:active {
+        transform: scale(0.98);
+      }
+
+      /* Hover Lift for Cards */
+      .hover-glass-lift {
+        transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.4s;
+      }
+      .hover-glass-lift:hover {
+        transform: translateY(-2px) scale(1.01);
+        background: rgba(255, 255, 255, 0.6);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 12px 32px rgba(0, 0, 0, 0.05);
+      }
+      .hover-glass-lift:active {
+        transform: scale(0.98);
+      }
+
+      /* SCROLLBAR */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: rgba(0,0,0,0.02);
+      }
+      ::-webkit-scrollbar-thumb {
+        background: rgba(0,0,0,0.15);
+        border-radius: 4px;
+      }
+
+      /* BACKGROUND AMBIENT ORBS PASTEL */
+      .ambient-glow-container {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        z-index: -10;
+        overflow: hidden;
+        background: linear-gradient(135deg, #F8FAFC 0%, #E2E8F0 50%, #F1F5F9 100%);
+        pointer-events: none;
+      }
+      .ambient-orb {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(100px);
+        opacity: 0.6;
+        mix-blend-mode: multiply;
+      }
+      .orb-purple {
+        top: -10%; left: -10%;
+        width: 50vw; height: 50vw;
+        background: #E9D5FF; /* pastel purple */
+        animation: orbFloat 25s ease-in-out infinite alternate;
+      }
+      .orb-green {
+        bottom: -20%; right: -10%;
+        width: 60vw; height: 60vw;
+        background: #CCFBF1; /* pastel teal */
+        animation: orbFloatReverse 30s ease-in-out infinite alternate;
+        opacity: 0.5;
+      }
+      .orb-orange {
+        top: 40%; left: 60%;
+        width: 40vw; height: 40vw;
+        background: #FEF3C7; /* pastel amber */
+        animation: orbFloat 20s ease-in-out infinite alternate;
+        opacity: 0.55;
+      }
+      .orb-pink {
+        bottom: 10%; left: 10%;
+        width: 45vw; height: 45vw;
+        background: #FCE7F3; /* pastel pink */
+        animation: orbFloatReverse 22s ease-in-out infinite alternate;
+        opacity: 0.6;
+      }
+
+      /* Sublte Color Aberration (iOS 26 specific) */
+      .glass-aberration::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        pointer-events: none;
+        box-shadow: inset 4px 0 10px rgba(45, 212, 191, 0.05), inset -4px 0 10px rgba(251, 146, 60, 0.05); /* Left teal, Right orange */
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "lucide-react": "https://esm.sh/lucide-react@^0.562.0",
+    "@google/genai": "https://esm.sh/@google/genai@^1.34.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="antialiased">
+    <!-- Ambient Background -->
+    <div class="ambient-glow-container">
+      <div class="ambient-orb orb-purple"></div>
+      <div class="ambient-orb orb-green"></div>
+      <div class="ambient-orb orb-orange"></div>
+      <div class="ambient-orb orb-pink"></div>
+    </div>
+    
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
